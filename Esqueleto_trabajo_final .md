@@ -156,7 +156,7 @@ Las Tablas 2.2 a 2.4 describen los casos de uso principales del sistema.
 En la Figura 2.1 se muestra el diagrama en bloques funcional del sistema, detallando los periféricos internos del STM32F103RB y su vinculación con los sensores, actuadores y el enlace inalámbrico.
 
 <div align="center">
-  <img width="800" alt="Diagrama en bloques del sistema" src="Imagenes/diagrama.png" />
+<img width="485" height="291" alt="diagrama" src="https://github.com/user-attachments/assets/da776096-4946-4b2e-9ca9-5847bca6a4de" />
   <p align="center"><em>Figura 2.1: Diagrama en bloques funcional del sistema de monitoreo por ultrasonido.</em></p>
 </div>
 
@@ -186,15 +186,14 @@ El sistema fue implementado sobre una placa **STM32 NUCLEO-F103RB** interconecta
 | | `VCC` / `GND` | `+5V` / `GND` | Alimentación | Alimentación directa de $5\text{ V}$ |
 | **Servomotor SG90** | `Sig` (Naranja) | `PA8` (`D7`) | `TIM1_CH1` (PWM $50\text{ Hz}$) | Ciclo de trabajo variable ($0.5\text{ ms} - 2.5\text{ ms}$) |
 | | `PWR` (Rojo) / `GND` (Marrón) | `+5V` / `GND` | Alimentación | Alimentación de potencia $5\text{ V}$ |
-| **Joystick Analógico** | `VRx` | `PA0` (`A0`) | `ADC1_IN0` | Eje horizontal (control angular manual) |
-| | `VRy` | `PA1` (`A1`) | `ADC1_IN1` | Eje vertical |
+| **Joystick Analógico** | `VRx` | `PA0` (`A0`) | `ADC1_IN0` | `ADC1_IN1` | Eje vertical |
 | | `SW` | `PB0` (`A3`) | `GPIO_Input` (Pull-Up) | Pulsador integrado en la palanca |
 | | `+5V` / `GND` | `+3.3V` / `GND` | Alimentación | Alimentado a $3.3\text{ V}$ para excursión ADC $0 - 3.3\text{ V}$ |
 | **Bluetooth ZS-040** | `RXD` | `PA9` (`D8`) | `USART1_TX` | Recepción del módulo $\leftarrow$ Transmisión MCU |
 | | `TXD` | `PA10` (`D2`) | `USART1_RX` | Transmisión del módulo $\rightarrow$ Recepción MCU |
 | | `5V` / `GND` | `+5V` / `GND` | Alimentación | Nivel lógico UART compatible con $3.3\text{ V}$ |
 | **Módulo Buzzer** | `S` (Señal) | `PB3` (`D3`) | `TIM2_CH2` (PWM) / `GPIO` | Señal sonora de proximidad / alerta |
-| | `Medio` / `-` | `+3.3V` / `GND` | Alimentación | Alimentación y masa común |
+| | `Medio` / `-` | `+5V` / `GND` | Alimentación | Alimentación y masa común |
 | **LEDs Indicadores** | Ánodo LED 1 | `PB4` (`D5`) | `GPIO_Output` | Resistencia serie de $220\ \Omega$ a `GND` |
 | | Ánodo LED 2 | `PB5` (`D4`) | `GPIO_Output` | Resistencia serie de $220\ \Omega$ a `GND` |
 
@@ -208,28 +207,7 @@ El firmware se desarrolló en lenguaje C siguiendo una arquitectura **Bare Metal
 
 El comportamiento global del sistema está gobernado por una Máquina de Estados Finitos (FSM) ilustrada en la Figura 3.1.
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> MODO_NORMAL : Power ON / Init()
-    
-    state MODO_NORMAL {
-        direction TB
-        [*] --> SUBMODO_AUTO
-        SUBMODO_AUTO : Barrido PWM 0° a 180°
-        SUBMODO_AUTO : Lectura HC-SR04 + Alerta Buzzer
-        
-        SUBMODO_MANUAL : Control angular por Joystick (ADC)
-        SUBMODO_MANUAL : Lectura HC-SR04 + Alerta Buzzer
-        
-        SUBMODO_AUTO --> SUBMODO_MANUAL : Cmd BT / Pulsador SW
-        SUBMODO_MANUAL --> SUBMODO_AUTO : Cmd BT / Pulsador SW
-    }
-    
-    MODO_NORMAL --> MODO_FALLA : [Timeout HC-SR04 || Error Sensor]
-    MODO_FALLA --> MODO_NORMAL : [Sensor OK / Reset Falla]
-```
-
+  [A COMPLETAR]
 <p align="center"><em>Figura 3.1: Diagrama de estados (Statechart) de la FSM principal del sistema.</em></p>
 
 #### 3.2.2 Arquitectura de ejecución (*Super-Loop* y *Soft* RTC)
@@ -245,14 +223,14 @@ stateDiagram-v2
 En la Figura 3.2 se presenta el diagrama esquemático completo del sistema, donde se detallan las conexiones hacia la placa STM32 NUCLEO-F103RB, el divisor resistivo de protección en la línea `Echo` del sensor ultrasónico, las resistencias limitadoras de los LEDs y la interconexión del joystick, el servomotor y el módulo Bluetooth.
 
 <div align="center">
-  <img width="850" alt="Esquema eléctrico del sistema" src="Imagenes/circuito emb.jpg" />
+<img width="677" height="450" alt="circuito emb" src="https://github.com/user-attachments/assets/f8082e3b-0649-4bf8-9312-88a816d385ba" />
   <p align="center"><em>Figura 3.2: Diagrama esquemático eléctrico del sistema.</em></p>
 </div>
 
 En la Figura 3.3 se observa el prototipo físico armado en protoboard durante las pruebas de integración de hardware y firmware.
 
 <div align="center">
-  <img width="750" alt="Prototipo armado en protoboard" src="Imagenes/prototipo_protoboard.jpg" />
+  <img width="2040" height="1530" alt="circ armado" src="https://github.com/user-attachments/assets/61c1d887-03f7-4ef4-9709-97aa7c592bf1" />
   <p align="center"><em>Figura 3.3: Prototipo físico interconectado sobre protoboard.</em></p>
 </div>
 
@@ -268,7 +246,7 @@ La comunicación inalámbrica se establece a través del módulo **ZS-040** vinc
   * `[A COMPLETAR: listar comandos exactos de tu código, ej. M / A / U:30 / V:2]`
 
 <div align="center">
-  <img width="450" alt="Interfaz Bluetooth" src="Imagenes/interfaz_bluetooth.png" />
+  [A COMPLETAR]
   <p align="center"><em>Figura 3.4: Captura de la interfaz Bluetooth mostrando los tres renglones de estado y distancia.</em></p>
 </div>
 
@@ -335,7 +313,7 @@ A partir de la salida de compilación (*Build Analyzer* de STM32CubeIDE), se reg
 * **Ocupación total RAM:** [A COMPLETAR] %
 
 <div align="center">
-  <img width="650" alt="Reporte de compilación" src="Imagenes/build_analyzer.png" />
+ [A COMPLETAR]
   <p align="center"><em>Figura 4.1: Captura del Build Analyzer con el uso de memoria Flash y RAM.</em></p>
 </div>
 
