@@ -7,7 +7,7 @@
 
 /* Última página de la Flash de 128KB (Página 127) */
 #define FLASH_STORAGE_PAGE_ADDR   0x0801FC00U
-#define FLASH_MAGIC_NUMBER        0xA55A1234U
+#define FLASH_MAGIC_NUMBER        0xA55A1235U
 
 /* Estructura alineada a 32 bits (múltiplo de 4 bytes) */
 typedef struct {
