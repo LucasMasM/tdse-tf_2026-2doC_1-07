@@ -195,7 +195,7 @@ El sistema fue implementado sobre una placa **STM32 NUCLEO-F103RB** interconecta
 | **Módulo Buzzer** | `S` (Señal) | `PB3` (`D3`) | `TIM2_CH2` (PWM) / `GPIO` | Señal sonora de proximidad / alerta |
 | | `Medio` / `-` | `+5V` / `GND` | Alimentación | Alimentación y masa común |
 | **LEDs Indicadores** | Ánodo LED 1 | `PB4` (`D5`) | `GPIO_Output` | Resistencia serie de $220\ \Omega$ a `GND` |
-| | Ánodo LED 2 | `PB5` (`D4`) | `GPIO_Output` | Resistencia serie de $220\ \Omega$ a `GND` |
+| | Ánodo LED 2 | `PB14` | `GPIO_Output` | Resistencia serie de $220\ \Omega$ a `GND` |
 
 > **Nota sobre implementación física:** El prototipo se construyó y validó íntegramente sobre protoboard (ver Figura 3.3). El diseño de una placa de circuito impreso (PCB) dedicada queda planteado como etapa de industrialización futura, ya que no era un requisito excluyente para el alcance del PMV.
 
