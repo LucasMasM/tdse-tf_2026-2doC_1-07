@@ -223,7 +223,7 @@ En la Figura 3.2 se presenta el diagrama esquemático completo del sistema, dond
 En la Figura 3.3 se observa el prototipo físico armado en protoboard durante las pruebas de integración de hardware y firmware.
 
 <div align="center">
-  <img width="2040" height="1530" alt="circ armado" src="https://github.com/user-attachments/assets/61c1d887-03f7-4ef4-9709-97aa7c592bf1" />
+  <img width="3282" height="2822" alt="WhatsApp Image 2026-12-11 at 4 59 23 PM" src="https://github.com/user-attachments/assets/788201c9-90a4-4b84-80e9-d5e6f0efbe5f" />
   <p align="center"><em>Figura 3.3: Prototipo físico interconectado sobre protoboard.</em></p>
 </div>
 
